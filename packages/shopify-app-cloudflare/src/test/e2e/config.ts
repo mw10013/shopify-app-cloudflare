@@ -6,7 +6,7 @@
  * @module
  */
 
-import { chmodSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -103,8 +103,7 @@ export const shopifyE2eConfig = async ({
     restart: { command: restart, cwd: root },
     storeScopes,
   };
-  const base = e2eConfig({ root });
-  chmodSync(path.dirname(base.outputDir), 0o700);
+  const base = e2eConfig({ root, server });
   return {
     app,
     config: {

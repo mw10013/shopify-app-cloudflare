@@ -91,7 +91,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
       projects: [
         unitProject(),
         integProject(() => Effect.runSync(stageOf("test", process.env.USER)), {
-          globalSetup: ["@mw10013/rigging/cloudflare/integ-setup", "./test/integ/build-website.ts"],
+          globalSetup: ["./test/integ/build-website.ts"],
         }),
       ],
     },

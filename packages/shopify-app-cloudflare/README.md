@@ -6,7 +6,7 @@ The shared foundation for embedded Shopify admin apps that run on Cloudflare Wor
 pnpm add @mw10013/shopify-app-cloudflare
 ```
 
-The subpath exports are `/backend`, `/contract`, `/stack`, `/website`, `/website/react`, `/client`, `/test`, `/test/node`, `/test/e2e`, `/test/e2e/backend`, `/test/e2e/server` and `/test/e2e/config`. The Shopify dev tooling is `/dev/agent-chrome`, `/dev/app-handle`, `/dev/embedded-app`, `/dev/local-route`, `/dev/server`, `/dev/stage-store`, `/dev/stores`, `/dev/web` and `/dev/worktree`. The `/dev/*` modules and the e2e pack need the optional peers `@mw10013/rigging` (0.6 or later), `playwright` and `@effect/platform-node`; the servers run under the app's own `rigging server`. An app copies `migrations/` into its own D1 migrations and starts from a fresh database: the migrations create the `AppInstallation` table and Better Auth's tables but do not reconcile ones an app already has.
+The subpath exports are `/backend`, `/contract`, `/stack`, `/website`, `/website/react`, `/client`, `/test`, `/test/node`, `/test/e2e`, `/test/e2e/backend`, `/test/e2e/server` and `/test/e2e/config`. The Shopify dev tooling is `/dev/agent-chrome`, `/dev/app-handle`, `/dev/embedded-app`, `/dev/local-route`, `/dev/server`, `/dev/stage-store`, `/dev/stores`, `/dev/web` and `/dev/worktree`. The `/dev/*` modules and the e2e pack need the optional peers `@mw10013/rigging` (0.10 or later), `playwright` and `@effect/platform-node`; the servers run under the app's own `rigging server`. An app copies `migrations/` into its own D1 migrations and starts from a fresh database: the migrations create the `AppInstallation` table and Better Auth's tables but do not reconcile ones an app already has.
 
 ## Stores
 
@@ -112,6 +112,12 @@ Shopify decides who may open the app, and any staff member it admits acts as the
 
 - `app/uninstalled` and the daily `revalidateStalePlans` mint first. The webhook erases the shop only when Shopify refuses the mint; for a shop installed again it keeps the row, and with no row runs `afterUninstall` alone. The daily run uninstalls a stale shop Shopify refuses instead of refreshing its plan.
 - Tests: a test that delivers `app/uninstalled` uninstalls the shop at the fake first, as Shopify does: `ShopifyFake.uninstall(shop)` in process, `UninstallShopify` through `ShopifyTestDoor`.
+
+## Upgrading to 0.22
+
+- `@mw10013/rigging` 0.10 or later. Its `integProject` runs `@mw10013/rigging/cloudflare/integ-setup` before any `globalSetup` an app passes, so drop that entry from the app's list, or it runs twice.
+- The dev and e2e status reports read every state `rigging server status` reports, `degraded` and `killed` included. A server that is not running gets `why:` (rigging's diagnostic or failure) and `logs:` lines; a degraded one is told to stop and start again.
+- `shopifyE2eConfig` hands rigging's `e2eConfig` the server it already read, and leaves the run directory's mode 700 to rigging.
 
 ## Upgrading to 0.20
 
