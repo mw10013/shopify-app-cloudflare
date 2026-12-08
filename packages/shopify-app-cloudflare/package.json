@@ -1,6 +1,6 @@
 {
   "name": "@mw10013/shopify-app-cloudflare",
-  "version": "0.21.1",
+  "version": "0.22.0",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -90,7 +90,7 @@
     "@effect/atom-react": "^4.1.4",
     "@effect/platform-node": "^4.1.4",
     "@effect/sql-sqlite-do": "^4.1.4",
-    "@mw10013/rigging": ">=0.6.0 <1",
+    "@mw10013/rigging": ">=0.10.0 <1",
     "@tanstack/react-router": "^1.170.41",
     "alchemy": ">=2.0.0-beta.85 <2.0.0-beta.88",
     "better-auth": "^1.7.7",

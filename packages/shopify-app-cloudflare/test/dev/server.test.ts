@@ -5,6 +5,7 @@ import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 
 import {
+  notRunningLines,
   PortTakenError,
   retryPortTaken,
   runningOf,
@@ -62,6 +63,8 @@ const status = (fields: Record<string, unknown>) =>
     startedAt: "2026-11-03T14:56:35.734Z",
     port: 50_713,
     url: "https://example.trycloudflare.com",
+    failure: null,
+    diagnostic: null,
     log: ".rigging/servers/e2e/runs/2026-11-03T14:56:35.734Z-9df4baf3.log",
     ...fields,
   });
@@ -102,6 +105,58 @@ describe("rigging server status", () => {
             startedAt: null,
             port: null,
             url: null,
+          }),
+        ),
+      ),
+    );
+  });
+
+  it("reads every state rigging server reports, a killed run's diagnostic included", () => {
+    const diagnostic =
+      "the e2e server's runner (pid 43986, run 9df4baf3) vanished without an exit line; it was likely killed with SIGKILL";
+    for (const state of ["running", "starting", "degraded", "stopped", "orphaned", "killed"])
+      assert.isTrue(Result.isSuccess(serverOutput(["status", "e2e"], status({ state }))));
+    const killed = Result.getOrThrow(
+      serverOutput(
+        ["status", "e2e"],
+        status({ state: "killed", port: null, url: null, diagnostic }),
+      ),
+    );
+    assert.isTrue(Option.isNone(runningOf(killed)));
+    assert.deepStrictEqual(notRunningLines("e2e", killed), [
+      `why:     ${diagnostic}`,
+      "logs:    .rigging/servers/e2e/runs/2026-11-03T14:56:35.734Z-9df4baf3.log",
+      "start it: vp run e2e:start",
+    ]);
+  });
+
+  it("tells a degraded server's failure and to restart it", () => {
+    const degraded = Result.getOrThrow(
+      serverOutput(
+        ["status", "dev"],
+        status({ state: "degraded", failure: "ERROR: Failed: worker" }),
+      ),
+    );
+    assert.deepStrictEqual(notRunningLines("dev", degraded), [
+      "why:     ERROR: Failed: worker",
+      "logs:    .rigging/servers/e2e/runs/2026-11-03T14:56:35.734Z-9df4baf3.log",
+      "restart it: vp run dev:stop then vp run dev",
+    ]);
+  });
+
+  it("reads a server that never ran, which has no log", () => {
+    assert.isTrue(
+      Option.isNone(
+        running(
+          status({
+            state: "stopped",
+            run: null,
+            pid: null,
+            group: null,
+            startedAt: null,
+            port: null,
+            url: null,
+            log: null,
           }),
         ),
       ),

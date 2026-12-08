@@ -154,6 +154,11 @@ export const START: Record<WebEnvironment, string> = {
   e2e: "vp run e2e:start",
 };
 
+const STOP: Record<WebEnvironment, string> = {
+  dev: "vp run dev:stop",
+  e2e: "vp run e2e:stop",
+};
+
 export class ServerNotRunningError extends Schema.TaggedError<ServerNotRunningError>()(
   "ServerNotRunningError",
   { environment: Schema.String, message: Schema.String },
@@ -181,14 +186,23 @@ export const loadServer = Effect.fn("Server.loadServer")(function* (environment:
   } satisfies Server;
 });
 
-const ServerState = Schema.Literals(["running", "starting", "stopped", "orphaned"]);
+const ServerState = Schema.Literals([
+  "running",
+  "starting",
+  "degraded",
+  "stopped",
+  "orphaned",
+  "killed",
+]);
 
 const ServerStatus = Schema.Struct({
   state: ServerState,
   port: Schema.NullOr(Schema.Int),
   url: Schema.NullOr(Schema.String),
   startedAt: Schema.NullOr(Schema.String),
-  log: Schema.String,
+  failure: Schema.NullOr(Schema.String),
+  diagnostic: Schema.NullOr(Schema.String),
+  log: Schema.NullOr(Schema.String),
 });
 export type ServerStatus = typeof ServerStatus.Type;
 
@@ -273,7 +287,7 @@ export interface RunningServer {
 }
 
 export const runningOf = (status: ServerStatus): Option.Option<RunningServer> =>
-  status.state === "running" && status.port !== null
+  status.state === "running" && status.port !== null && status.log !== null
     ? Option.some({
         port: status.port,
         url: Option.filter(Option.fromNullOr(status.url), (url) => url !== ""),
@@ -405,6 +419,17 @@ export const describeRunning = Effect.fn("Server.describeRunning")(function* (
   ].join("\n");
 });
 
+export const notRunningLines = (environment: WebEnvironment, status: ServerStatus) => {
+  const why = status.diagnostic ?? status.failure;
+  return [
+    ...(why === null ? [] : [`why:     ${why}`]),
+    ...(status.log === null ? [] : [`logs:    ${status.log}`]),
+    status.state === "degraded"
+      ? `restart it: ${STOP[environment]} then ${START[environment]}`
+      : `start it: ${START[environment]}`,
+  ];
+};
+
 export const statusReport = Effect.fn("Server.statusReport")(function* (server: Server) {
   const status = yield* serverStatus(server.environment);
   const running = runningOf(status);
@@ -420,7 +445,7 @@ export const statusReport = Effect.fn("Server.statusReport")(function* (server: 
           yield* describeRunning(server, running.value),
           `tunnel state: ${tunnelSeen ?? "(no tunnel)"}`,
         ]
-      : [`start it: ${START[server.environment]}`]),
+      : notRunningLines(server.environment, status)),
   ];
   return {
     running,
