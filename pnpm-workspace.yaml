@@ -7,14 +7,14 @@ catalog:
   "@alchemy.run/cloudflare": 2.0.0-beta.87
   "@mw10013/rigging": 0.10.0
   "@types/node": 26.6.4
-  "@vitest/browser-playwright": 5.1.0
+  "@vitest/browser-playwright": 5.1.2
   alchemy: 2.0.0-beta.87
   better-auth: 1.7.7
   effect: 4.1.4
   typescript: 7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vite-plus: 1.6.0
-  vitest: 5.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
+  vitest: 5.1.2
 allowBuilds:
   esbuild: true
   workerd: true
@@ -23,10 +23,15 @@ allowBuilds:
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
 minimumReleaseAgeExclude:
   - "@mw10013/rigging@0.10.0"
+  - "@voidzero-dev/vite-plus-core@8.4.2000"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.10.0"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.10.0"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.10.0"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.10.0"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.10.0"
+  - vite-plus@1.10.0
