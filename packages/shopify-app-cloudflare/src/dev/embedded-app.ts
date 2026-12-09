@@ -18,7 +18,7 @@ export const appFrame = (page: Page): FrameLocator =>
  * are Shopify's generated names and change without notice, so a caller that must not film an
  * overlay checks for one too.
  */
-export const HIDE_OVERLAYS = `[class*="_Composer_"], [class*="_SidekickField_"], [class*="_MiniConsole_"], #admin-next-toast-viewport { visibility: hidden !important; }`;
+export const HIDE_OVERLAYS = `[class*="_Composer_"], [class*="_SidekickField_"], [class*="_MiniConsole_"], #frame-toast-viewport { visibility: hidden !important; }`;
 
 /**
  * Waits until the document in `scope` has hydrated: the `data-hydrated` marker on `<body>`, which
