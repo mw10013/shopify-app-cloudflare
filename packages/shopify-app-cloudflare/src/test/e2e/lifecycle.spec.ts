@@ -42,7 +42,7 @@ test("the app installs, subscribes, changes plan, uninstalls and reinstalls", as
   app: initial,
   adminAuthFile,
 }) => {
-  test.setTimeout(20 * 60_000);
+  test.setTimeout(15 * 60_000);
   if (adminAuthFile === undefined)
     throw new Error("No adminAuthFile: register the pack's projects with e2eProjects(app, root)");
   const shop = shopOf(initial);
