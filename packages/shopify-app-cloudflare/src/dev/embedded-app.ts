@@ -21,10 +21,11 @@ export const appFrame = (page: Page): FrameLocator =>
 export const HIDE_OVERLAYS = `[class*="_Composer_"], [class*="_SidekickField_"], [class*="_MiniConsole_"], #admin-next-toast-viewport { visibility: hidden !important; }`;
 
 /**
- * Waits until the document in `scope` is safe to interact with: the `data-hydrated` marker on
- * `<body>`, which flips in the commit that clears the body's `inert`. Playwright's actionability
- * is inert-blind, so a click inside an inert subtree passes every check and is silently
- * swallowed by the browser.
+ * Waits until the document in `scope` has hydrated: the `data-hydrated` marker on `<body>`, which
+ * flips in the commit that clears the body's `inert`. Since Playwright 1.65, click, check, tap,
+ * fill, clear and selectOption already wait while their target is inert, so this is for what
+ * they do not cover: a screenshot, keyboard, hover or press, an assertion on content that
+ * renders differently once hydrated, and a readiness check that must fail on its own timeout.
  */
 export const awaitHydration = (scope: Page | FrameLocator, timeout?: number): Promise<void> =>
   scope.locator("body[data-hydrated]").waitFor({ state: "attached", timeout });

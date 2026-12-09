@@ -1,4 +1,4 @@
-import { awaitHydration, expect, test } from "@mw10013/shopify-app-cloudflare/test/e2e";
+import { expect, test } from "@mw10013/shopify-app-cloudflare/test/e2e";
 
 import { TEST_ADMIN } from "#root/stacks/site-auth.ts";
 
@@ -6,7 +6,6 @@ test("an admin signs in with the code the page shows, and out again", async ({ p
   const site = `http://localhost:${String(app.server.port)}`;
   await page.goto(`${site}/admin`);
   await page.waitForURL(/\/admin\/sign-in\?/u);
-  await awaitHydration(page);
 
   await page.getByLabel("Email").fill(TEST_ADMIN);
   await page.getByRole("button", { name: "Send code" }).click();
