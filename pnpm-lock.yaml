@@ -171,8 +171,8 @@ catalogs:
       specifier: 2.0.0-beta.87
       version: 2.0.0-beta.87
     '@mw10013/rigging':
-      specifier: 0.10.0
-      version: 0.10.0
+      specifier: 0.12.0
+      version: 0.12.0
     '@types/node':
       specifier: 26.6.4
       version: 26.6.4
@@ -211,7 +211,7 @@ importers:
     devDependencies:
       '@mw10013/rigging':
         specifier: 'catalog:'
-        version: 0.10.0(cf626b9e5e450162d553fe8a892ff4e2)
+        version: 0.12.0(cf626b9e5e450162d553fe8a892ff4e2)
       '@tanstack/eslint-plugin-router':
         specifier: 1.162.0
         version: 1.162.0(eslint@10.14.0(jiti@2.7.0))(typescript@7.0.2)
@@ -250,7 +250,7 @@ importers:
         version: 4.1.4(effect@4.1.4)
       '@mw10013/rigging':
         specifier: 'catalog:'
-        version: 0.10.0(cf626b9e5e450162d553fe8a892ff4e2)
+        version: 0.12.0(cf626b9e5e450162d553fe8a892ff4e2)
       '@mw10013/shopify-app-cloudflare':
         specifier: workspace:*
         version: link:../../packages/shopify-app-cloudflare
@@ -360,7 +360,7 @@ importers:
         version: 4.1.4(effect@4.1.4)(vitest@5.1.2)
       '@mw10013/rigging':
         specifier: 'catalog:'
-        version: 0.10.0(cf626b9e5e450162d553fe8a892ff4e2)
+        version: 0.12.0(cf626b9e5e450162d553fe8a892ff4e2)
       '@shopify/polaris-types':
         specifier: 2.0.0
         version: 2.0.0
@@ -1081,8 +1081,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@mw10013/rigging@0.10.0':
-    resolution: {integrity: sha512-B3Qpy6xOQsF1P0zC4xarnkOYnULk3gp7rJhcmaC3sh/b8/Xh3fX+bMU5232VsU42+xrgOyUq1E+zQQEthVD1FA==}
+  '@mw10013/rigging@0.12.0':
+    resolution: {integrity: sha512-xOU59q+I/KNT03Oc+p3LQRVYHaz5ln5uVCa0FD/EjpobMFYj5OJHYOHPTS7seS1JclM+UkpOCRwayk3idvTYkw==}
     hasBin: true
     peerDependencies:
       '@alchemy.run/cloudflare': '>=2.0.0-beta.85 <3'
@@ -3950,7 +3950,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@mw10013/rigging@0.10.0(cf626b9e5e450162d553fe8a892ff4e2)':
+  '@mw10013/rigging@0.12.0(cf626b9e5e450162d553fe8a892ff4e2)':
     dependencies:
       effect: 4.1.4
       vite-plus: 1.10.0(@types/node@26.6.4)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(playwright@1.65.2)(typescript@7.0.2)(yaml@2.9.1)

@@ -45,7 +45,7 @@ const run = <A, E>(effect: Effect.Effect<A, E, NodeServices.NodeServices>) =>
     ),
   );
 
-const app = () => ({ root: appRoot, name: "my-app" });
+const app = () => ({ root: appRoot, name: "my-app", buildPathExcludes: [] });
 
 describe("storeOf", () => {
   it("uses the stage's one store for staging and production, with no ledger", async () => {
@@ -70,7 +70,7 @@ describe("storeOf", () => {
     writePool(["mw10013-pool-03"]);
     const link = path.join(scratch, "link");
     fs.symlinkSync(appRoot, link);
-    await run(storeOf("dev", { root: link, name: "my-app" }));
+    await run(storeOf("dev", { root: link, name: "my-app", buildPathExcludes: [] }));
     const ledger = path.join(scratch, "state", "shopify-app-cloudflare", "stores", "ledger");
     const [generation] = fs.readdirSync(ledger);
     const written = JSON.parse(fs.readFileSync(path.join(ledger, generation ?? ""), "utf8")) as {
