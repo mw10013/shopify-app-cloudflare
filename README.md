@@ -1,5 +1,7 @@
 # shopify-app-cloudflare
 
+Retired from active development in December 2026. Its last consumer is Baton: see [Baton's REVIVAL.md](https://github.com/mw10013/baton/blob/main/REVIVAL.md) to bring both back.
+
 The shared foundation for embedded Shopify admin apps that run on Cloudflare Workers with Effect, TanStack Start and Alchemy.
 
 Each app installs one package, `@mw10013/shopify-app-cloudflare`, and supplies only what is its own: config, secrets, its plan catalog, hooks, its own tables and its own shop actor. Everything the apps have in common lives here once, so the apps cannot drift apart.
